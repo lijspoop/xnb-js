@@ -7,3 +7,9 @@ dxttest.js
 
 node_modules
 temp
+
+dist
+npm
+packed*
+unpacked
+tests
