@@ -9,10 +9,7 @@ import {
 	UTF8ToString,
 	UTF8ToUnicode,
 } from '../packages/xnb-utils/src/UTF8ToString.ts';
-import {
-	UnsupportedWindowSizeRange,
-	XnbError,
-} from '../packages/xnb-utils/src/XnbError.ts';
+import { UnsupportedWindowSizeRange, XnbError } from '../packages/xnb-utils/src/XnbError.ts';
 import { Debug, Logger } from '../packages/xnb-utils/src/logger.ts';
 import { assert, assertEquals, test } from './harness.ts';
 

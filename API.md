@@ -11,9 +11,8 @@ import xnb from '@lijspoop/xnb';
 import { bufferToXnb, PluginRegistry, unpackDir } from '@lijspoop/xnb';
 ```
 
-Вспомогательные утилиты находятся в `@lijspoop/xnb-utils`, стандартные ридеры —
-в `@lijspoop/xnb-plugin-std`. Они подключаются автоматически через глобальный
-реестр, используя основной пакет.
+Вспомогательные утилиты находятся в `@lijspoop/xnb-utils`, стандартные ридеры — в `@lijspoop/xnb-plugin-std`. Они
+подключаются автоматически через глобальный реестр, используя основной пакет.
 
 ---
 
@@ -25,8 +24,7 @@ import { bufferToXnb, PluginRegistry, unpackDir } from '@lijspoop/xnb';
 type FileType = 'json' | 'png' | 'xml' | 'cso' | (string & { __brand?: never });
 ```
 
-Допустимые типы файлов после распаковки. Может быть расширен пользовательскими
-значениями.
+Допустимые типы файлов после распаковки. Может быть расширен пользовательскими значениями.
 
 ### `LogLevel`
 
@@ -58,8 +56,7 @@ type FileData<T> = {
 };
 ```
 
-Результат обработки одного файла. Параметр `T` зависит от контекста (`unknown`
-при распаковке).
+Результат обработки одного файла. Параметр `T` зависит от контекста (`unknown` при распаковке).
 
 ### `PackData`
 
@@ -113,12 +110,9 @@ interface PakoOptions {
 }
 ```
 
-Настройки для сжатия/распаковки PNG через pako. По умолчанию
-`{ deflate: { level: 0 } }`.
+Настройки для сжатия/распаковки PNG через pako. По умолчанию `{ deflate: { level: 0 } }`.
 
-> см.
-> [DeflateOptions](https://nodeca.github.io/pako/interfaces/DeflateOptions.html)
-> и
+> см. [DeflateOptions](https://nodeca.github.io/pako/interfaces/DeflateOptions.html) и
 > [InflateOptions](https://nodeca.github.io/pako/interfaces/InflateOptions.html)
 
 ### `UnpackFileDataOptions`
@@ -239,8 +233,8 @@ interface ResolveImportsConfig {
 | `types`          | `FileType[]`                                     | `undefined`                            | Обрабатывать только файлы указанных типов.                                                      |
 | `pako`           | `PakoOptions`                                    | `{ deflate: { level: 1 } }`            | Настройки pako для сжатия PNG.                                                                  |
 
-**Возвращает:** `Promise<FileData<unknown>[]>` — массив результатов для каждого
-успешно обработанного файла. Пропущенные файлы исключаются из результата.
+**Возвращает:** `Promise<FileData<unknown>[]>` — массив результатов для каждого успешно обработанного файла. Пропущенные
+файлы исключаются из результата.
 
 **Пример:**
 
@@ -272,8 +266,8 @@ console.log(pngFiles.map((file) => file.path));
 
 ### `unpackDirSync(folderPath, options?): FileData<unknown>[]`
 
-Синхронная версия `unpackDir`. Не поддерживает воркеры (игнорирует `pool`), не
-поддерживает строковые ссылки на плагины (только объекты `PluginDefinition`).
+Синхронная версия `unpackDir`. Не поддерживает воркеры (игнорирует `pool`), не поддерживает строковые ссылки на плагины
+(только объекты `PluginDefinition`).
 
 **Параметры и возвращаемое значение** аналогичны `unpackDir`.
 
@@ -299,8 +293,7 @@ console.log(`Распаковано ${files.length} файлов`);
 **Параметры:**
 
 - `filePath: string` — путь к `.xnb` файлу.
-- `options?: UnpackFileOptions` — опции (аналогичны `UnpackDirOptions`, но без
-  `include`/`exclude`/`pool`/`onProgress`).
+- `options?: UnpackFileOptions` — опции (аналогичны `UnpackDirOptions`, но без `include`/`exclude`/`pool`/`onProgress`).
 
 **Возвращает:** `Promise<FileData<unknown> & Timings> | undefined`.
 
@@ -336,8 +329,7 @@ if (result) {
 
 ### `unpackFileSync(filePath, options?): FileData<unknown> & Timings | undefined`
 
-Синхронная версия `unpackFile`. Не поддерживает строковые ссылки на плагины
-(только объекты `PluginDefinition`).
+Синхронная версия `unpackFile`. Не поддерживает строковые ссылки на плагины (только объекты `PluginDefinition`).
 
 **Пример:**
 
@@ -357,8 +349,7 @@ const result = unpackFileSync('./Content/example.xnb', {
 **Параметры:**
 
 - `data: Uint8Array<ArrayBuffer>` — содержимое `.xnb` файла.
-- `options?: UnpackFileDataOptions` — опции (плагины, фильтр типов, настройки
-  pako, уровень логирования).
+- `options?: UnpackFileDataOptions` — опции (плагины, фильтр типов, настройки pako, уровень логирования).
 
 **Возвращает:** `Promise<UnpackFileDataResult | undefined>`.
 
@@ -390,8 +381,7 @@ if (result) {
 
 ### `bufferToXnb(buffer: ArrayBuffer): XnbData`
 
-Низкоуровневая синхронная распаковка `ArrayBuffer` в объект `XnbData`
-(заголовок + ридеры + контент).
+Низкоуровневая синхронная распаковка `ArrayBuffer` в объект `XnbData` (заголовок + ридеры + контент).
 
 **Пример:**
 
@@ -431,8 +421,7 @@ const content = xnbDataToContent(xnbData, {
 
 ### `xnbDataToBlobData(xnbData: XnbData, options?): BlobData[]`
 
-Возвращает массив `BlobData` (данные + расширение), готовых для сохранения на
-диск.
+Возвращает массив `BlobData` (данные + расширение), готовых для сохранения на диск.
 
 **Пример:**
 
@@ -458,9 +447,8 @@ for (const blob of blobs) {
 
 **Параметры:**
 
-- `files: Array<{ name: string; data?: any }>` — список файлов. Каждый объект
-  должен содержать `name` (имя с расширением, например `"example.png"`) и `data`
-  (содержимое).
+- `files: Array<{ name: string; data?: any }>` — список файлов. Каждый объект должен содержать `name` (имя с
+  расширением, например `"example.png"`) и `data` (содержимое).
 - `configs?: ResolveImportsConfig` — настройки сжатия и отладки.
 
 **`ResolveImportsConfig`:**
@@ -489,8 +477,7 @@ console.log(packed[0].data); // Blob или Uint8Array
 
 ### `fileMapper(files: Array<{ name: string; data?: any }>): Record<string, Record<string, any>>`
 
-Группирует файлы по базовому имени (без расширения) и добавляет недостающие
-JSON‑заголовки для файлов без метаданных.
+Группирует файлы по базовому имени (без расширения) и добавляет недостающие JSON‑заголовки для файлов без метаданных.
 
 **Возвращает:** объект вида `{ "basename": { "json": ..., "png": ... } }`.
 
@@ -503,8 +490,7 @@ console.log(grouped.asset.json); // автоматически созданны�
 
 ### `packJsonToBinary(json: any): ArrayBuffer`
 
-Упаковывает JSON‑представление XNB в бинарный `ArrayBuffer`. Используется внутри
-`pack`.
+Упаковывает JSON‑представление XNB в бинарный `ArrayBuffer`. Используется внутри `pack`.
 
 ```ts
 const binary = packJsonToBinary({
@@ -516,8 +502,7 @@ const binary = packJsonToBinary({
 
 ### `makeHeader(fileName: string): string`
 
-Создаёт JSON‑заголовок для ресурса без метаданных (например, для отдельного
-PNG).
+Создаёт JSON‑заголовок для ресурса без метаданных (например, для отдельного PNG).
 
 ```ts
 const header = makeHeader('texture.png');
@@ -585,13 +570,7 @@ class PluginRegistry {
 Работают с глобальным реестром (или с переданным экземпляром).
 
 ```ts
-import {
-	addEnums,
-	addReaders,
-	addSchemes,
-	registerPlugins,
-	registerPluginsSync,
-} from '@lijspoop/xnb';
+import { addEnums, addReaders, addSchemes, registerPlugins, registerPluginsSync } from '@lijspoop/xnb';
 
 // Добавить ридеры
 addReaders({
@@ -686,8 +665,7 @@ interface PluginDefinition {
 
 ### `ReaderResolver`
 
-Внутренний класс для разрешения ридеров при чтении/записи. Обычно не требуется
-напрямую.
+Внутренний класс для разрешения ридеров при чтении/записи. Обычно не требуется напрямую.
 
 ```ts
 class ReaderResolver {
@@ -718,8 +696,7 @@ new XnbData(header: XnbHeader, readers: XnbReaderInfo[], content: XnbContentObje
 
 **Свойства:**
 
-- `header: XnbHeader` —
-  `{ target: string, formatVersion: number, hidef: boolean, compressed: number }`
+- `header: XnbHeader` — `{ target: string, formatVersion: number, hidef: boolean, compressed: number }`
 - `readers: XnbReaderInfo[]` — `{ type: string, version: number }[]`
 - `content: XnbContentObject` — корневой объект контента
 
@@ -783,8 +760,7 @@ class XnbContent {
 
 ### `XnbConverter`
 
-Класс для низкоуровневой работы (чтение/запись XNB). Обычно не нужен напрямую,
-но доступен:
+Класс для низкоуровневой работы (чтение/запись XNB). Обычно не нужен напрямую, но доступен:
 
 ```ts
 class XnbConverter {
@@ -805,8 +781,7 @@ class XnbConverter {
 
 ## `BufferReader` и `BufferWriter`
 
-Низкоуровневые классы для чтения/записи бинарных данных. Экспортируются для
-использования в пользовательских ридерах.
+Низкоуровневые классы для чтения/записи бинарных данных. Экспортируются для использования в пользовательских ридерах.
 
 ### `BufferReader`
 

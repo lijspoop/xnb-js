@@ -63,8 +63,7 @@ export function unpackFileDataToBlobData(
 
 	const [fileName] = extractFileName(name ?? '');
 
-	const exporter = (xnbObject: XnbData) =>
-		xnbDataToBlobData(xnbObject, { yaml, json: contentOnly, fileName });
+	const exporter = (xnbObject: XnbData) => xnbDataToBlobData(xnbObject, { yaml, json: contentOnly, fileName });
 
 	return unpackToXnbData(file).then((result) => {
 		if (result instanceof Error) throw result;

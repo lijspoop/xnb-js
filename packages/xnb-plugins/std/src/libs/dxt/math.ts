@@ -103,8 +103,7 @@ class Vec3 {
 
 	clampGrid(): this {
 		const clamper = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
-		const gridClamper = (value: number, grid: number) =>
-			Math.trunc(clamper(value) * grid + 0.5) / grid;
+		const gridClamper = (value: number, grid: number) => Math.trunc(clamper(value) * grid + 0.5) / grid;
 		this._values[0] = gridClamper(this._values[0], 31);
 		this._values[1] = gridClamper(this._values[1], 63);
 		this._values[2] = gridClamper(this._values[2], 31);
@@ -294,8 +293,7 @@ class Vec4 {
 
 	clampGrid(): this {
 		const clamper = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
-		const gridClamper = (value: number, grid: number) =>
-			Math.trunc(clamper(value) * grid + 0.5) / grid;
+		const gridClamper = (value: number, grid: number) => Math.trunc(clamper(value) * grid + 0.5) / grid;
 		this._values[0] = gridClamper(this._values[0], 31);
 		this._values[1] = gridClamper(this._values[1], 63);
 		this._values[2] = gridClamper(this._values[2], 31);

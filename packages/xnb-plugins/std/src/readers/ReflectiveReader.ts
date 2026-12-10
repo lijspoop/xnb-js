@@ -17,8 +17,6 @@ export function ReflectiveReader<T>(
 
 			inner.write(buffer, content, resolver);
 		},
-		parseTypeList: inner.parseTypeList
-			? () => inner.parseTypeList!()
-			: undefined,
+		parseTypeList: inner.parseTypeList ? () => inner.parseTypeList!() : undefined,
 	} satisfies ReaderDefinitionBase<T>;
 }

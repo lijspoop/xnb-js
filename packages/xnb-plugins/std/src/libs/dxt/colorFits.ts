@@ -19,20 +19,9 @@
 	SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	-------------------------------------------------------------------------- */
 
-import {
-	kColourIterativeClusterFit,
-	kColourMetricPerceptual,
-	kDxt1,
-	kWeightColourByAlpha,
-} from './constant.ts';
+import { kColourIterativeClusterFit, kColourMetricPerceptual, kDxt1, kWeightColourByAlpha } from './constant.ts';
 import { computePCA, Vec3, Vec4 } from './math.ts';
-import {
-	type ColorLookupEntry,
-	lookup_5_3,
-	lookup_5_4,
-	lookup_6_3,
-	lookup_6_4,
-} from './lookup.ts';
+import { type ColorLookupEntry, lookup_5_3, lookup_5_4, lookup_6_3, lookup_6_4 } from './lookup.ts';
 import { writeColourBlock3, writeColourBlock4 } from './colorBlock.ts';
 
 type WriteBlockFn = (start: Vec3, end: Vec3, indices: Uint8Array) => void;
@@ -329,9 +318,7 @@ class ClusterFit extends ColorFit {
 	constructor(colorSet: ColorSet) {
 		super(colorSet);
 		const maxIter = 8;
-		this.iterationCount = (colorSet.flags & kColourIterativeClusterFit)
-			? maxIter
-			: 1;
+		this.iterationCount = (colorSet.flags & kColourIterativeClusterFit) ? maxIter : 1;
 		this.bestError = Infinity;
 
 		this.metric = new Vec4(1);
@@ -500,9 +487,7 @@ class ClusterFit extends ColorFit {
 		for (let i = 0; i < count; i++) {
 			const part1 = new Vec4();
 			for (let j = i; j <= (iterCount === 2 ? i : count); j++) {
-				const preLastPart = j === 0
-					? this.pointsWeights[0].clone()
-					: new Vec4();
+				const preLastPart = j === 0 ? this.pointsWeights[0].clone() : new Vec4();
 				const kmin = j === 0 ? 1 : j;
 				for (let k = kmin; k <= (iterCount === 3 ? count : j); k++) {
 					const restPart = Vec4.sub(this.xSum_wSum, preLastPart)
@@ -557,9 +542,7 @@ class ClusterFit extends ColorFit {
 
 		for (let iter = 0;; iter++) {
 			this.clusterIterate(iter, (parts, indices) => {
-				const vp = numClusters === 3
-					? this.quadPartToVec(parts)
-					: this.triPartToVec(parts);
+				const vp = numClusters === 3 ? this.quadPartToVec(parts) : this.triPartToVec(parts);
 				const opt = this.computeOptimalPoints(vp);
 				if (opt.error < best.error) {
 					best = { ...opt, ...indices };

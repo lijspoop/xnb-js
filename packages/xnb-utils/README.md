@@ -27,9 +27,7 @@ import {
 
 - UTF‑8 кодирование/декодирование.
 - Классы ошибок `XnbError`.
-- Система логирования `Logger` с уровнями и обратно‑совместимый глобальный
-  `Debug`.
-- Конвертеры между внутренним JSON и YAML‑форматом XnbExtract
-  (`toXnbNodeData`/`fromXnbNodeData`).
+- Система логирования `Logger` с уровнями и обратно‑совместимый глобальный `Debug`.
+- Конвертеры между внутренним JSON и YAML‑форматом XnbExtract (`toXnbNodeData`/`fromXnbNodeData`).
 
 Подробности в [API.md](../../API.md).

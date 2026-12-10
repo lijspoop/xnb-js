@@ -1,9 +1,4 @@
-import type {
-	PluginDefinition,
-	XnbContentObject,
-	XnbHeader,
-	XnbReaderInfo,
-} from '@lijspoop/xnb';
+import type { PluginDefinition, XnbContentObject, XnbHeader, XnbReaderInfo } from '@lijspoop/xnb';
 import type { DeflateOptions, InflateOptions } from 'pako';
 
 export interface SearchResult {

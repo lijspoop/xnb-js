@@ -108,9 +108,7 @@ export function pack(
 		if (configs.verbose === true) return results;
 
 		return results
-			.filter((result): result is PromiseFulfilledResult<PackData> =>
-				result.status === 'fulfilled'
-			)
+			.filter((result): result is PromiseFulfilledResult<PackData> => result.status === 'fulfilled')
 			.map((result) => result.value);
 	});
 }

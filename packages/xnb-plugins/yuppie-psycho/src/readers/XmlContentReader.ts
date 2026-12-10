@@ -1,15 +1,6 @@
-import type {
-	BufferReader,
-	ReaderDefinitionBase,
-	ReaderResolver,
-} from '@lijspoop/xnb';
+import type { BufferReader, ReaderDefinitionBase, ReaderResolver } from '@lijspoop/xnb';
 
-import {
-	type Document,
-	DOMImplementation,
-	type Element,
-	XMLSerializer,
-} from '@xmldom/xmldom';
+import { type Document, DOMImplementation, type Element, XMLSerializer } from '@xmldom/xmldom';
 
 function formatDocument(document: string, indent = '\t'): string {
 	document = document.replace(/>\s*</g, '><');

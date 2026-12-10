@@ -192,9 +192,7 @@ export class PluginRegistry {
 		for (const [fullName, fields] of Object.entries(schemes)) {
 			const map = new Map<string, ReaderDefinitionBase>();
 			for (const [fieldName, typeRef] of Object.entries(fields)) {
-				const resolved = typeof typeRef === 'string'
-					? this.resolveSimple(typeRef)
-					: typeRef;
+				const resolved = typeof typeRef === 'string' ? this.resolveSimple(typeRef) : typeRef;
 				if (!resolved) {
 					throw new XnbError(
 						`Cannot resolve type "${typeRef}" for field "${fieldName}" in scheme "${fullName}"`,

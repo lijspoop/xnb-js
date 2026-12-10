@@ -42,9 +42,7 @@ export function ListReader<T>(
 			}
 		},
 		parseTypeList(): string[] {
-			const innerList = elementReader.parseTypeList
-				? elementReader.parseTypeList()
-				: [elementReader.type];
+			const innerList = elementReader.parseTypeList ? elementReader.parseTypeList() : [elementReader.type];
 
 			return [`${listType}:${innerList.length}`, ...innerList];
 		},

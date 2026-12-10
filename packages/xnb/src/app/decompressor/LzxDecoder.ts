@@ -112,9 +112,7 @@ export default class LzxDecoder {
 		Debug(`Position Base:`);
 		Debug(JSON.stringify(LzxDecoder.position_base));
 
-		const posn_slots = window_bits === 21
-			? 50
-			: (window_bits === 20 ? 42 : window_bits << 1);
+		const posn_slots = window_bits === 21 ? 50 : (window_bits === 20 ? 42 : window_bits << 1);
 		this.main_elements = NUM_CHARS + (posn_slots << 3);
 
 		for (let i = 0; i < MAINTREE_MAXSYMBOLS; i++) this.maintree_len[i] = 0;
@@ -140,9 +138,7 @@ export default class LzxDecoder {
 			if (this.block_remaining === 0) {
 				this.block_type = buffer.readLZXBits(3);
 				Debug(
-					`Blocktype: 0b${
-						this.block_type.toString(2).padStart(3, '0')
-					} = ${this.block_type}`,
+					`Blocktype: 0b${this.block_type.toString(2).padStart(3, '0')} = ${this.block_type}`,
 				);
 				const hi = buffer.readLZXBits(16);
 				const lo = buffer.readLZXBits(8);
@@ -381,8 +377,7 @@ export default class LzxDecoder {
 							}
 							const srcBytes = new Uint8Array(buffer.buffer);
 							for (let i = 0; i < this_run; i++) {
-								this.win[this.window_posn + i] =
-									srcBytes[buffer.bytePosition + i];
+								this.win[this.window_posn + i] = srcBytes[buffer.bytePosition + i];
 							}
 							buffer.bytePosition += this_run;
 							this.window_posn += this_run;
@@ -395,9 +390,7 @@ export default class LzxDecoder {
 		}
 		if (togo !== 0) throw new XnbError('EOF reached with data left to go.');
 		buffer.align();
-		const start_window_pos = (this.window_posn === 0)
-			? this.window_size
-			: this.window_posn - frame_size;
+		const start_window_pos = (this.window_posn === 0) ? this.window_size : this.window_posn - frame_size;
 		return this.win.slice(start_window_pos, start_window_pos + frame_size);
 	}
 
@@ -474,9 +467,7 @@ export default class LzxDecoder {
 		for (let symbol = pos; symbol < table_mask; symbol++) {
 			table[symbol] = 0xFFFF;
 		}
-		let next_symbol = ((table_mask >> 1) < symbols)
-			? symbols
-			: (table_mask >> 1);
+		let next_symbol = ((table_mask >> 1) < symbols) ? symbols : (table_mask >> 1);
 		pos <<= 16;
 		table_mask <<= 16;
 		bit_mask = 1 << 15;

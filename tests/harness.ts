@@ -116,9 +116,7 @@ export async function assertThrows(
 		return;
 	}
 	throw new Error(
-		`Expected an exception${
-			messageIncludes ? ` containing "${messageIncludes}"` : ''
-		}`,
+		`Expected an exception${messageIncludes ? ` containing "${messageIncludes}"` : ''}`,
 	);
 }
 
@@ -140,9 +138,7 @@ export async function runTests(): Promise<void> {
 		} catch (error) {
 			failed++;
 			console.error(
-				`  FAIL  ${name}\n        ${
-					error instanceof Error ? error.stack ?? error.message : error
-				}`,
+				`  FAIL  ${name}\n        ${error instanceof Error ? error.stack ?? error.message : error}`,
 			);
 		}
 	}

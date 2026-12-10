@@ -33,18 +33,9 @@ import {
 	kDxt5,
 	kWeightColourByAlpha,
 } from './dxt/constant.ts';
-import {
-	ClusterFit,
-	ColorSet,
-	RangeFit,
-	SingleColourFit,
-} from './dxt/colorFits.ts';
+import { ClusterFit, ColorSet, RangeFit, SingleColourFit } from './dxt/colorFits.ts';
 import { compressAlphaDxt3, compressAlphaDxt5 } from './dxt/alphaCompressor.ts';
-import {
-	decompressAlphaDxt3,
-	decompressAlphaDxt5,
-	decompressColor,
-} from './dxt/decompressor.ts';
+import { decompressAlphaDxt3, decompressAlphaDxt5, decompressColor } from './dxt/decompressor.ts';
 
 // Внутренние константы
 const DXT1_COMPRESSED_BYTES = 8;
@@ -100,9 +91,7 @@ function GetStorageRequirements(
 ): number {
 	flags = FixFlags(flags);
 	const blockcount = Math.floor((width + 3) / 4) * Math.floor((height + 3) / 4);
-	const blocksize = (flags & kDxt1) !== 0
-		? DXT1_COMPRESSED_BYTES
-		: DXT5_COMPRESSED_BYTES;
+	const blocksize = (flags & kDxt1) !== 0 ? DXT1_COMPRESSED_BYTES : DXT5_COMPRESSED_BYTES;
 	return blockcount * blocksize;
 }
 
@@ -218,9 +207,7 @@ function compressImage(
 	flags: number,
 ): void {
 	flags = FixFlags(flags);
-	const bytesPerBlock = (flags & kDxt1) !== 0
-		? DXT1_COMPRESSED_BYTES
-		: DXT5_COMPRESSED_BYTES;
+	const bytesPerBlock = (flags & kDxt1) !== 0 ? DXT1_COMPRESSED_BYTES : DXT5_COMPRESSED_BYTES;
 	let targetBlockPointer = 0;
 
 	blockRepeat(width, height, (x, y) => {
@@ -244,9 +231,7 @@ function decompressImage(
 	flags: number,
 ): void {
 	flags = FixFlags(flags);
-	const bytesPerBlock = (flags & kDxt1) !== 0
-		? DXT1_COMPRESSED_BYTES
-		: DXT5_COMPRESSED_BYTES;
+	const bytesPerBlock = (flags & kDxt1) !== 0 ? DXT1_COMPRESSED_BYTES : DXT5_COMPRESSED_BYTES;
 	let sourceBlockPointer = 0;
 
 	for (let y = 0; y < height; y += 4) {
@@ -286,9 +271,7 @@ function compress(
 	height: number,
 	flags: number,
 ): Uint8Array {
-	const source = inputData instanceof ArrayBuffer
-		? new Uint8Array(inputData)
-		: inputData;
+	const source = inputData instanceof ArrayBuffer ? new Uint8Array(inputData) : inputData;
 	const targetSize = GetStorageRequirements(width, height, flags);
 	const result = new Uint8Array(targetSize);
 	compressImage(source, width, height, result, flags);
@@ -309,9 +292,7 @@ function decompress(
 	height: number,
 	flags: number,
 ): Uint8Array {
-	const source = inputData instanceof ArrayBuffer
-		? new Uint8Array(inputData)
-		: inputData;
+	const source = inputData instanceof ArrayBuffer ? new Uint8Array(inputData) : inputData;
 	const targetSize = width * height * 4;
 	const result = new Uint8Array(targetSize);
 	decompressImage(result, width, height, source, flags);

@@ -282,9 +282,7 @@ function getObject(lineGroup: LineGenerator, type?: string): unknown {
 		}
 
 		// Если значение не пустое, парсим его как примитив, иначе читаем вложенную группу
-		const parsedValue = value
-			? getValue(value, typeTag)
-			: getObject(lineGroup.nextGroup(), typeTag);
+		const parsedValue = value ? getValue(value, typeTag) : getObject(lineGroup.nextGroup(), typeTag);
 
 		if (object !== undefined) {
 			if (Array.isArray(object)) {

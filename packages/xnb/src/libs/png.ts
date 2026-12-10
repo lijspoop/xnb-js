@@ -460,9 +460,7 @@ export function toPNG(
 
 	if (!Number.isInteger(channels) || channels < 1 || channels > 4) {
 		throw new Error(
-			`Invalid data length: expected ${
-				totalPixels * channels
-			} bytes, got ${data.length}`,
+			`Invalid data length: expected ${totalPixels * channels} bytes, got ${data.length}`,
 		);
 	}
 

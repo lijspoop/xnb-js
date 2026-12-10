@@ -29,12 +29,8 @@ export function DictionaryReader<
 			const length = buffer.readUInt32();
 
 			for (let i = 0; i < length; i++) {
-				const key = keyReader.isValueType
-					? keyReader.read(buffer, resolver)
-					: resolver.read(buffer);
-				const value = valueReader.isValueType
-					? valueReader.read(buffer, resolver)
-					: resolver.read(buffer);
+				const key = keyReader.isValueType ? keyReader.read(buffer, resolver) : resolver.read(buffer);
+				const value = valueReader.isValueType ? valueReader.read(buffer, resolver) : resolver.read(buffer);
 
 				dictionary[key as ReturnType<K['read']>] = value as ReturnType<
 					V['read']
@@ -68,12 +64,8 @@ export function DictionaryReader<
 			}
 		},
 		parseTypeList() {
-			const keyList = keyReader.parseTypeList
-				? keyReader.parseTypeList()
-				: [keyReader.type];
-			const valueList = valueReader.parseTypeList
-				? valueReader.parseTypeList()
-				: [valueReader.type];
+			const keyList = keyReader.parseTypeList ? keyReader.parseTypeList() : [keyReader.type];
+			const valueList = valueReader.parseTypeList ? valueReader.parseTypeList() : [valueReader.type];
 			return [dictType, ...keyList, ...valueList];
 		},
 	} satisfies ReaderDefinitionBase<

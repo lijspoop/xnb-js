@@ -7,11 +7,7 @@ import * as png from '../libs/png.ts';
 
 import { getExtension, makeBlob, searchElement } from './utils.ts';
 
-import type {
-	BlobData,
-	ExportContentOptions,
-	ExportFilesOptions,
-} from './types.ts';
+import type { BlobData, ExportContentOptions, ExportFilesOptions } from './types.ts';
 
 export type { ExportContentOptions, ExportFilesOptions };
 

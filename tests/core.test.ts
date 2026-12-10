@@ -15,13 +15,7 @@ import {
 	XnbContent,
 	XnbData,
 } from '../packages/xnb/src/mod.ts';
-import {
-	assert,
-	assertAlmostEquals,
-	assertEquals,
-	assertThrows,
-	test,
-} from './harness.ts';
+import { assert, assertAlmostEquals, assertEquals, assertThrows, test } from './harness.ts';
 
 function readerEntry<T>(
 	fullType: string,
@@ -361,8 +355,7 @@ test('registerPlugins: регистрирует inline-плагин с риде�
 });
 
 test('registerPlugins: загружает plugin module по URL и использует кэш', async () => {
-	const moduleUrl =
-		new URL('./fixtures/PluginFixture.ts', import.meta.url).href;
+	const moduleUrl = new URL('./fixtures/PluginFixture.ts', import.meta.url).href;
 	const firstRegistry = new PluginRegistry();
 	const secondRegistry = new PluginRegistry();
 	await registerPlugins([moduleUrl], firstRegistry);

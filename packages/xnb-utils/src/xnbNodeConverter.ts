@@ -187,18 +187,14 @@ function convertJsonContentsToXnbNode(
 		}
 
 		// Сложные типы (List, Dictionary, Reflective…)
-		const data: Record<string, unknown> | unknown[] = Array.isArray(obj)
-			? []
-			: {};
+		const data: Record<string, unknown> | unknown[] = Array.isArray(obj) ? [] : {};
 		let traversed = index;
 		let first = true;
 		const isComplex = reader !== undefined &&
 			!reader.startsWith('Dictionary') &&
 			!reader.startsWith('Array') &&
 			!reader.startsWith('List');
-		const [readerType, complexBlockTraversedStr = '1'] = reader
-			? reader.split(':')
-			: [];
+		const [readerType, complexBlockTraversedStr = '1'] = reader ? reader.split(':') : [];
 		const complexBlockTraversed = reader ? +complexBlockTraversedStr : 1;
 
 		// пустая коллекция
@@ -361,8 +357,7 @@ export function toXnbNodeData(json: XnbJson): XnbNodeYaml {
 		delete content.verticalLineSpacing;
 	}
 
-	const { converted, extractedImages, extractedMaps } =
-		convertJsonContentsToXnbNode(rawContent, readersTypeList);
+	const { converted, extractedImages, extractedMaps } = convertJsonContentsToXnbNode(rawContent, readersTypeList);
 
 	toYamlJson.content = converted;
 	if (extractedImages.length > 0) toYamlJson.extractedImages = extractedImages;
@@ -387,9 +382,7 @@ export function fromXnbNodeData(json: XnbNodeYaml): XnbJson {
 	result.header = {
 		target,
 		formatVersion: 5,
-		compressed: compressed
-			? (target === 'a' || target === 'i' ? 0x40 : 0x80)
-			: 0,
+		compressed: compressed ? (target === 'a' || target === 'i' ? 0x40 : 0x80) : 0,
 		hidef,
 	};
 	result.readers = deepCopy(readerData);

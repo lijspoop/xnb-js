@@ -88,9 +88,7 @@ export function stringToUnicode(str: string): number[] {
 export function UTF8ToUnicode(
 	codes: ArrayBufferLike | Uint8Array | number[],
 ): number[] {
-	const dataArray = (codes instanceof ArrayBuffer)
-		? new Uint8Array(codes)
-		: codes as Uint8Array | number[];
+	const dataArray = (codes instanceof ArrayBuffer) ? new Uint8Array(codes) : codes as Uint8Array | number[];
 	const result: number[] = [];
 	let index = 0;
 	while (index < dataArray.length) {

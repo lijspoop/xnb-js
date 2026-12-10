@@ -109,8 +109,7 @@ export function getMimeType(
 
 export function guessDataType(bytes: Uint8Array): string | undefined {
 	if (bytes.length < 4) return undefined;
-	const head = (offset: number, length: number) =>
-		bytes.slice(offset, offset + length);
+	const head = (offset: number, length: number) => bytes.slice(offset, offset + length);
 	const matches = (a: Uint8Array, ...patterns: number[][]) =>
 		patterns.some((p) => p.length <= a.length && p.every((b, i) => a[i] === b));
 	if (matches(head(0, 4), [0x89, 0x50, 0x4E, 0x47])) return 'png';
@@ -208,9 +207,7 @@ export function compilePatterns(
 	if (!patterns || patterns.length === 0) {
 		return { regexps: [], hasPatterns: false };
 	}
-	const regexps = patterns.map((p) =>
-		path.isGlob(p) ? path.globToRegExp(p) : new RegExp(`^${p}$`)
-	);
+	const regexps = patterns.map((p) => path.isGlob(p) ? path.globToRegExp(p) : new RegExp(`^${p}$`));
 	return { regexps, hasPatterns: true };
 }
 
