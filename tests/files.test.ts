@@ -26,11 +26,7 @@ import {
 	XnbData,
 	xnbDataToBlobData,
 } from '../packages/xnb/src/mod.ts';
-import {
-	getExtension,
-	getMimeType,
-	guessDataType,
-} from '../packages/xnb/src/files/utils.ts';
+import { getExtension, getMimeType, guessDataType } from '../packages/xnb/src/files/utils.ts';
 import { fromPNG, toPNG } from '../packages/xnb/src/libs/png.ts';
 import { stringifyYaml } from '../packages/xnb/src/libs/jsonToYaml.ts';
 import { assert, assertEquals, assertThrows, test } from './harness.ts';
@@ -303,9 +299,7 @@ test('collectXnbFiles: рекурсивно собирает только фай
 		Deno.writeTextFileSync(`${root}/nested/b.xnb`, 'b');
 		Deno.writeTextFileSync(`${root}/nested/deeper/c.XNB`, 'c');
 		Deno.writeTextFileSync(`${root}/ignored.bin`, 'x');
-		const found = collectXnbFiles(root).map((file) =>
-			file.replaceAll('\\', '/')
-		);
+		const found = collectXnbFiles(root).map((file) => file.replaceAll('\\', '/'));
 		assertEquals(found.length, 2);
 		assert(found.some((file) => file.endsWith('/a.xnb')));
 		assert(found.some((file) => file.endsWith('/b.xnb')));
@@ -545,8 +539,7 @@ test('exportToBlobData: создаёт PNG из Texture2D export payload', () =>
 
 test('exportToBlobData: отклоняет Texture2D без размеров и некорректные пиксели', async () => {
 	await assertThrows(
-		() =>
-			exportToBlobData({ export: { type: 'Texture2D', data: [1, 2, 3, 4] } }),
+		() => exportToBlobData({ export: { type: 'Texture2D', data: [1, 2, 3, 4] } }),
 		'missing numeric width or height',
 	);
 	await assertThrows(
@@ -693,9 +686,7 @@ test('unpackToXnbData и unpackToContent: поддерживают Uint8Array', 
 
 	const content = await unpackToContent(new Uint8Array(buffer));
 	assertEquals(content.type, 'json');
-	const contentText = content.content instanceof Blob
-		? await content.content.text()
-		: content.content;
+	const contentText = content.content instanceof Blob ? await content.content.text() : content.content;
 	assertEquals(contentText, JSON.stringify({ x: 1.25, y: -2.5 }, null, '\t'));
 	assertEquals(bufferToContent(buffer).type, 'json');
 });

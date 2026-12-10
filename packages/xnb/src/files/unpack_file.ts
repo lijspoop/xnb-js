@@ -1,12 +1,7 @@
 import { existsSync } from '@std/fs/exists';
 import * as path from '@std/path';
 import xnb, { type PluginDefinition, registerPluginsSync } from '@lijspoop/xnb';
-import type {
-	FileData,
-	UnpackFileDataOptions,
-	UnpackFileDataResult,
-	UnpackFileOptions,
-} from './types.ts';
+import type { FileData, UnpackFileDataOptions, UnpackFileDataResult, UnpackFileOptions } from './types.ts';
 import { extractFileName, getXnbType } from './utils.ts';
 import { Logger } from '@lijspoop/xnb-utils';
 
@@ -15,9 +10,7 @@ function getRawData(
 ): Uint8Array<ArrayBuffer> | undefined {
 	if (!options || !('_rawData' in options)) return undefined;
 	const rawData: unknown = options._rawData;
-	return rawData instanceof Uint8Array
-		? rawData as Uint8Array<ArrayBuffer>
-		: undefined;
+	return rawData instanceof Uint8Array ? rawData as Uint8Array<ArrayBuffer> : undefined;
 }
 
 export async function unpackFileData(

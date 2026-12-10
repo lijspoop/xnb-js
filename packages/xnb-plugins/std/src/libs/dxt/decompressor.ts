@@ -24,9 +24,7 @@ function interpolateColorArray(
 	b: readonly number[],
 	amount: number,
 ): number[] {
-	const result = a.map((aColor, i) =>
-		Math.floor(aColor * (1 - amount) + b[i] * amount)
-	);
+	const result = a.map((aColor, i) => Math.floor(aColor * (1 - amount) + b[i] * amount));
 	result[3] = 255;
 	return result;
 }
@@ -51,9 +49,7 @@ function unpackColorCodes(
 		isDxt1 && color1 <= color2
 			? interpolateColorArray(unpackedColor1, unpackedColor2, 1 / 2)
 			: interpolateColorArray(unpackedColor1, unpackedColor2, 1 / 3),
-		isDxt1 && color1 <= color2
-			? [0, 0, 0, 0]
-			: interpolateColorArray(unpackedColor1, unpackedColor2, 2 / 3),
+		isDxt1 && color1 <= color2 ? [0, 0, 0, 0] : interpolateColorArray(unpackedColor1, unpackedColor2, 2 / 3),
 	];
 }
 

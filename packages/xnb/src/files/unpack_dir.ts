@@ -96,9 +96,7 @@ export async function unpackDir(
 	log.info(`🔍 Найдено ${total} .xnb файлов за ${tCollect.toFixed(1)}ms`);
 
 	const baseOutput = path.resolve(callerDir, options?.output ?? './unpacked');
-	const rootDir = (options?.preserveRoot ?? true)
-		? path.join(baseOutput, path.basename(folderPath))
-		: baseOutput;
+	const rootDir = (options?.preserveRoot ?? true) ? path.join(baseOutput, path.basename(folderPath)) : baseOutput;
 
 	const compiledInclude = compilePatterns(options?.include);
 	const compiledExclude = compilePatterns(options?.exclude);
@@ -277,9 +275,7 @@ export async function unpackDir(
 		}.`,
 	);
 	log.info(
-		`⏱️ Общее время unpackDir: ${tTotal.toFixed(1)}ms (сбор файлов: ${
-			tCollect.toFixed(1)
-		}ms)`,
+		`⏱️ Общее время unpackDir: ${tTotal.toFixed(1)}ms (сбор файлов: ${tCollect.toFixed(1)}ms)`,
 	);
 
 	if (allTimings.read.length > 0) {
@@ -290,24 +286,24 @@ export async function unpackDir(
 			`⏱️ Статистика по этапам (ms) для ${allTimings.read.length} файлов:`,
 		);
 		log.info(
-			`   read    : min=${min(allTimings.read).toFixed(1)}, max=${
-				max(allTimings.read).toFixed(1)
-			}, avg=${avg(allTimings.read).toFixed(1)}`,
+			`   read    : min=${min(allTimings.read).toFixed(1)}, max=${max(allTimings.read).toFixed(1)}, avg=${
+				avg(allTimings.read).toFixed(1)
+			}`,
 		);
 		log.info(
-			`   parse   : min=${min(allTimings.parse).toFixed(1)}, max=${
-				max(allTimings.parse).toFixed(1)
-			}, avg=${avg(allTimings.parse).toFixed(1)}`,
+			`   parse   : min=${min(allTimings.parse).toFixed(1)}, max=${max(allTimings.parse).toFixed(1)}, avg=${
+				avg(allTimings.parse).toFixed(1)
+			}`,
 		);
 		log.info(
-			`   convert : min=${min(allTimings.convert).toFixed(1)}, max=${
-				max(allTimings.convert).toFixed(1)
-			}, avg=${avg(allTimings.convert).toFixed(1)}`,
+			`   convert : min=${min(allTimings.convert).toFixed(1)}, max=${max(allTimings.convert).toFixed(1)}, avg=${
+				avg(allTimings.convert).toFixed(1)
+			}`,
 		);
 		log.info(
-			`   total   : min=${min(allTimings.total).toFixed(1)}, max=${
-				max(allTimings.total).toFixed(1)
-			}, avg=${avg(allTimings.total).toFixed(1)}`,
+			`   total   : min=${min(allTimings.total).toFixed(1)}, max=${max(allTimings.total).toFixed(1)}, avg=${
+				avg(allTimings.total).toFixed(1)
+			}`,
 		);
 	}
 
@@ -339,9 +335,7 @@ export function unpackDirSync(
 	log.info(`🔍 Найдено ${total} .xnb файлов за ${tCollect.toFixed(1)}ms`);
 
 	const baseOutput = path.resolve(callerDir, options?.output ?? './unpacked');
-	const rootDir = (options?.preserveRoot ?? true)
-		? path.join(baseOutput, path.basename(folderPath))
-		: baseOutput;
+	const rootDir = (options?.preserveRoot ?? true) ? path.join(baseOutput, path.basename(folderPath)) : baseOutput;
 
 	const compiledInclude = compilePatterns(options?.include);
 	const compiledExclude = compilePatterns(options?.exclude);
@@ -419,9 +413,7 @@ export function unpackDirSync(
 		}.`,
 	);
 	log.info(
-		`⏱️ Общее время unpackDirSync: ${tTotal.toFixed(1)}ms (сбор файлов: ${
-			tCollect.toFixed(1)
-		}ms)`,
+		`⏱️ Общее время unpackDirSync: ${tTotal.toFixed(1)}ms (сбор файлов: ${tCollect.toFixed(1)}ms)`,
 	);
 
 	if (allTimings.read.length > 0) {
@@ -432,24 +424,24 @@ export function unpackDirSync(
 			`⏱️ Статистика по этапам (ms) для ${allTimings.read.length} файлов:`,
 		);
 		log.info(
-			`   read    : min=${min(allTimings.read).toFixed(1)}, max=${
-				max(allTimings.read).toFixed(1)
-			}, avg=${avg(allTimings.read).toFixed(1)}`,
+			`   read    : min=${min(allTimings.read).toFixed(1)}, max=${max(allTimings.read).toFixed(1)}, avg=${
+				avg(allTimings.read).toFixed(1)
+			}`,
 		);
 		log.info(
-			`   parse   : min=${min(allTimings.parse).toFixed(1)}, max=${
-				max(allTimings.parse).toFixed(1)
-			}, avg=${avg(allTimings.parse).toFixed(1)}`,
+			`   parse   : min=${min(allTimings.parse).toFixed(1)}, max=${max(allTimings.parse).toFixed(1)}, avg=${
+				avg(allTimings.parse).toFixed(1)
+			}`,
 		);
 		log.info(
-			`   convert : min=${min(allTimings.convert).toFixed(1)}, max=${
-				max(allTimings.convert).toFixed(1)
-			}, avg=${avg(allTimings.convert).toFixed(1)}`,
+			`   convert : min=${min(allTimings.convert).toFixed(1)}, max=${max(allTimings.convert).toFixed(1)}, avg=${
+				avg(allTimings.convert).toFixed(1)
+			}`,
 		);
 		log.info(
-			`   total   : min=${min(allTimings.total).toFixed(1)}, max=${
-				max(allTimings.total).toFixed(1)
-			}, avg=${avg(allTimings.total).toFixed(1)}`,
+			`   total   : min=${min(allTimings.total).toFixed(1)}, max=${max(allTimings.total).toFixed(1)}, avg=${
+				avg(allTimings.total).toFixed(1)
+			}`,
 		);
 	}
 

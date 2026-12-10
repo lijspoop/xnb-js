@@ -42,8 +42,7 @@ const settings = {
 
 metaFormatRadios.forEach((radio) => {
 	radio.addEventListener('change', () => {
-		settings.metaFormat =
-			document.querySelector('input[name="metaFormat"]:checked').value;
+		settings.metaFormat = document.querySelector('input[name="metaFormat"]:checked').value;
 	});
 });
 
@@ -56,9 +55,7 @@ compressionSlider.addEventListener('input', () => {
 	settings.compressionLevel = parseInt(compressionSlider.value, 10);
 	const descriptions = { 0: '0 (без сжатия)', 9: '9 (максимальное)' };
 	compressionValueSpan.textContent = descriptions[settings.compressionLevel] ||
-		`${settings.compressionLevel} (${
-			settings.compressionLevel < 4 ? 'минимальное' : 'среднее'
-		})`;
+		`${settings.compressionLevel} (${settings.compressionLevel < 4 ? 'минимальное' : 'среднее'})`;
 });
 
 console.debug('📋 DOM elements:', {
@@ -287,13 +284,9 @@ function addFileCard(result, success) {
 		const icon = getFileIcon(result.outputType);
 		const inputSizeStr = formatBytes(result.fileSize);
 		const outputSizeStr = formatBytes(result.outputSize);
-		const dims = result.width && result.height
-			? `${result.width}×${result.height} | `
-			: '';
+		const dims = result.width && result.height ? `${result.width}×${result.height} | ` : '';
 		const outputName = getOutputName(result.fileName, result.outputType);
-		const metaInfo = settings.contentOnly
-			? ''
-			: `Метаданные: ${settings.metaFormat.toUpperCase()} | `;
+		const metaInfo = settings.contentOnly ? '' : `Метаданные: ${settings.metaFormat.toUpperCase()} | `;
 
 		card.innerHTML = `
       ${
@@ -414,9 +407,7 @@ function openImageModal({ url, filename, dimensions }) {
 
 	const info = document.createElement('div');
 	info.className = 'modal-info';
-	info.textContent = `${filename}${
-		dimensions !== '?×?' ? ` (${dimensions})` : ''
-	}`;
+	info.textContent = `${filename}${dimensions !== '?×?' ? ` (${dimensions})` : ''}`;
 
 	overlay.appendChild(link);
 	overlay.appendChild(closeBtn);

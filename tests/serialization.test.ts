@@ -1,16 +1,7 @@
-import {
-	fromXnbNodeData,
-	toXnbNodeData,
-} from '../packages/xnb-utils/src/xnbNodeConverter.ts';
-import {
-	parseYaml,
-	stringifyYaml,
-} from '../packages/xnb/src/libs/jsonToYaml.ts';
+import { fromXnbNodeData, toXnbNodeData } from '../packages/xnb-utils/src/xnbNodeConverter.ts';
+import { parseYaml, stringifyYaml } from '../packages/xnb/src/libs/jsonToYaml.ts';
 import { fromPNG, toPNG } from '../packages/xnb/src/libs/png.ts';
-import {
-	convertFrom5551,
-	convertTo5551,
-} from '../packages/xnb-plugins/std/src/libs/bgra5551.ts';
+import { convertFrom5551, convertTo5551 } from '../packages/xnb-plugins/std/src/libs/bgra5551.ts';
 import { assert, assertEquals, assertThrows, test } from './harness.ts';
 
 const VECTOR2_READER = 'Microsoft.Xna.Framework.Content.Vector2Reader';

@@ -1,10 +1,6 @@
 /// <reference lib="deno.worker" />
 
-import {
-	getGlobalRegistry,
-	type PluginDefinition,
-	registerPlugins,
-} from '@lijspoop/xnb';
+import { getGlobalRegistry, type PluginDefinition, registerPlugins } from '@lijspoop/xnb';
 import { unpackFile } from './unpack_file.ts';
 import type { UnpackFileOptions } from './types.ts';
 

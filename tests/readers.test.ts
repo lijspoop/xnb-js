@@ -1,9 +1,4 @@
-import {
-	BufferReader,
-	BufferWriter,
-	PluginRegistry,
-	ReaderResolver,
-} from '../packages/xnb/src/mod.ts';
+import { BufferReader, BufferWriter, PluginRegistry, ReaderResolver } from '../packages/xnb/src/mod.ts';
 import type { ReaderDefinitionBase } from '../packages/xnb/src/mod.ts';
 import {
 	ArrayReader,
@@ -33,13 +28,7 @@ import {
 	VideoReader,
 } from '../packages/xnb-plugins/std/src/readers.ts';
 import * as dxt from '../packages/xnb-plugins/std/src/libs/dxt.ts';
-import {
-	assert,
-	assertAlmostEquals,
-	assertEquals,
-	assertThrows,
-	test,
-} from './harness.ts';
+import { assert, assertAlmostEquals, assertEquals, assertThrows, test } from './harness.ts';
 
 function createResolver<T>(
 	definition: ReaderDefinitionBase<T>,
@@ -433,9 +422,7 @@ test('EffectReader: извлекает бинарный bytecode', () => {
 		} as never,
 	);
 	assertEquals(result.export.type, 'Effect');
-	const bytecode = result.export.data instanceof Uint8Array
-		? result.export.data
-		: new Uint8Array(result.export.data);
+	const bytecode = result.export.data instanceof Uint8Array ? result.export.data : new Uint8Array(result.export.data);
 	assertEquals(bytecode, new Uint8Array([7, 8, 9]));
 });
 

@@ -1,8 +1,4 @@
-import type {
-	BufferReader,
-	ReaderDefinitionBase,
-	ReaderResolver,
-} from '@lijspoop/xnb';
+import type { BufferReader, ReaderDefinitionBase, ReaderResolver } from '@lijspoop/xnb';
 
 export const BitmapFontContentReader: ReaderDefinitionBase = {
 	type: 'BitmapFontContent',

@@ -50,9 +50,7 @@ export class BufferWriter {
 	}
 
 	public write(bytes: ArrayLike<number> | ArrayBuffer): void {
-		const src = bytes instanceof ArrayBuffer
-			? new Uint8Array(bytes)
-			: new Uint8Array(bytes as ArrayLike<number>);
+		const src = bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : new Uint8Array(bytes as ArrayLike<number>);
 		const newPosition = this.bytePosition + src.length;
 		this.alloc(src.length);
 		new Uint8Array(this._buffer).set(src, this.bytePosition);

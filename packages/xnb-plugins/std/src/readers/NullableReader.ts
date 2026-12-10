@@ -45,9 +45,7 @@ export function NullableReader<T extends ReaderDefinitionBase>(
 		},
 
 		parseTypeList(): string[] {
-			const innerList = inner.parseTypeList
-				? inner.parseTypeList()
-				: [inner.type];
+			const innerList = inner.parseTypeList ? inner.parseTypeList() : [inner.type];
 			return [`${nullableType}:${innerList.length}`, ...innerList];
 		},
 	} satisfies ReaderDefinitionBase<ReturnType<T['read']> | null>;

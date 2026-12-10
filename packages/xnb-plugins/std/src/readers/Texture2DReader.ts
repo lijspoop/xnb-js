@@ -64,9 +64,7 @@ export const Texture2DReader = {
 		}
 
 		const rawData = buffer.read(dataSize);
-		let data = rawData instanceof ArrayBuffer
-			? new Uint8Array(rawData)
-			: rawData;
+		let data = rawData instanceof ArrayBuffer ? new Uint8Array(rawData) : rawData;
 
 		// Декомпрессия в зависимости от формата
 		if (format === 4) {

@@ -36,17 +36,13 @@ export class XnbConverter {
 	private _timers: Record<string, number> = {};
 
 	private _startTimer(label: string): void {
-		this._timers[label] = typeof performance !== 'undefined'
-			? performance.now()
-			: Date.now();
+		this._timers[label] = typeof performance !== 'undefined' ? performance.now() : Date.now();
 	}
 
 	private _endTimer(label: string): void {
 		const start = this._timers[label];
 		if (start !== undefined) {
-			const now = typeof performance !== 'undefined'
-				? performance.now()
-				: Date.now();
+			const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
 			Debug(`⏱ ${label}: ${(now - start).toFixed(2)} ms`);
 			delete this._timers[label];
 		}
@@ -80,9 +76,7 @@ export class XnbConverter {
 		if (this.compressed) {
 			const decompressedSize = this.buffer.readUInt32();
 			this._startTimer(
-				`Decompression (${
-					this.compressionType === COMPRESSED_LZX_MASK ? 'LZX' : 'LZ4'
-				})`,
+				`Decompression (${this.compressionType === COMPRESSED_LZX_MASK ? 'LZX' : 'LZ4'})`,
 			);
 			if (this.compressionType === COMPRESSED_LZX_MASK) {
 				const compressedTodo = this.fileSize - XNB_COMPRESSED_PROLOGUE_SIZE;
@@ -114,9 +108,7 @@ export class XnbConverter {
 				);
 			}
 			this._endTimer(
-				`Decompression (${
-					this.compressionType === COMPRESSED_LZX_MASK ? 'LZX' : 'LZ4'
-				})`,
+				`Decompression (${this.compressionType === COMPRESSED_LZX_MASK ? 'LZX' : 'LZ4'})`,
 			);
 			this.buffer.bytePosition = XNB_COMPRESSED_PROLOGUE_SIZE;
 		}
