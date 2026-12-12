@@ -8,16 +8,16 @@
 deno add jsr:@lijspoop/xnb-plugin-std
 ```
 
-Подключается автоматически при использовании `@lijspoop/xnb` (через `PluginRegistry`).\
-При необходимости можно зарегистрировать вручную:
+Подключается автоматически при использовании `@lijspoop/xnb` (через `PluginRegistry`). При необходимости можно
+зарегистрировать вручную:
 
 ```typescript
 import { PluginRegistry } from '@lijspoop/xnb';
 import StdPlugin from '@lijspoop/xnb-plugin-std';
 
 const registry = new PluginRegistry();
-registry.registerReaders(StdPlugin.Readers);
-registry.registerGenericReaders(StdPlugin.GenericReaders);
+registry.registerReaders(StdPlugin.readers);
+registry.registerGenericReaders(StdPlugin.genericReaders);
 ```
 
 Включает ридеры:
