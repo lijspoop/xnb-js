@@ -1,9 +1,9 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 import { XnbError } from '@lijspoop/xnb-utils';
 
-export function NullableReader<T extends ReaderDefinitionBase>(
-	inner: T,
-) {
+export function NullableReader<T>(
+	inner: ReaderDefinitionBase<T>,
+): ReaderDefinitionBase<T | null> {
 	if (!inner) {
 		throw new XnbError('NullableReader expects exactly one type argument');
 	}
@@ -21,10 +21,10 @@ export function NullableReader<T extends ReaderDefinitionBase>(
 			}
 
 			if (inner.isValueType) {
-				return inner.read(buffer, resolver) as ReturnType<T['read']> | null;
+				return inner.read(buffer, resolver) as T | null;
 			}
 
-			return resolver.read(buffer);
+			return resolver.read<T>(buffer);
 		},
 
 		write(buffer, content, resolver) {
@@ -48,5 +48,5 @@ export function NullableReader<T extends ReaderDefinitionBase>(
 			const innerList = inner.parseTypeList ? inner.parseTypeList() : [inner.type];
 			return [`${nullableType}:${innerList.length}`, ...innerList];
 		},
-	} satisfies ReaderDefinitionBase<ReturnType<T['read']> | null>;
+	} satisfies ReaderDefinitionBase<T | null>;
 }

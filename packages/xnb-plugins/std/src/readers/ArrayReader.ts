@@ -3,7 +3,7 @@ import { XnbError } from '@lijspoop/xnb-utils';
 
 export function ArrayReader<T>(
 	elementReader: ReaderDefinitionBase<T>,
-) {
+): ReaderDefinitionBase<T[]> {
 	if (!elementReader) {
 		throw new XnbError('ArrayReader expects exactly one type argument');
 	}

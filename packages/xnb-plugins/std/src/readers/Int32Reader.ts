@@ -1,6 +1,6 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
-export const Int32Reader = {
+export const Int32Reader: ReaderDefinitionBase<number> = {
 	type: 'Int32',
 	isValueType: true,
 	fullTypes: [
@@ -13,6 +13,6 @@ export const Int32Reader = {
 	write(buffer, content) {
 		buffer.writeInt32(content);
 	},
-} satisfies ReaderDefinitionBase<number>;
+};
 
 export default Int32Reader;

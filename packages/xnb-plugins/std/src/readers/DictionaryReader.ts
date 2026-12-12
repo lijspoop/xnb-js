@@ -1,16 +1,10 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 import { XnbError } from '@lijspoop/xnb-utils';
 
-export function DictionaryReader<
-	K extends
-		| ReaderDefinitionBase<string>
-		| ReaderDefinitionBase<number>
-		| ReaderDefinitionBase<symbol>,
-	V extends ReaderDefinitionBase,
->(
-	keyReader: K,
-	valueReader: V,
-) {
+export function DictionaryReader<K extends string | number | symbol, V>(
+	keyReader: ReaderDefinitionBase<K>,
+	valueReader: ReaderDefinitionBase<V>,
+): ReaderDefinitionBase<Record<K, V>> {
 	if (!keyReader || !valueReader) {
 		throw new XnbError('DictionaryReader expects exactly two type arguments');
 	}
@@ -21,20 +15,15 @@ export function DictionaryReader<
 		type: dictType,
 		isValueType: false,
 		read(buffer, resolver) {
-			const dictionary = {} as Record<
-				ReturnType<K['read']>,
-				ReturnType<V['read']>
-			>;
+			const dictionary: Record<K, V> = {} as Record<K, V>;
 
 			const length = buffer.readUInt32();
 
 			for (let i = 0; i < length; i++) {
-				const key = keyReader.isValueType ? keyReader.read(buffer, resolver) : resolver.read(buffer);
-				const value = valueReader.isValueType ? valueReader.read(buffer, resolver) : resolver.read(buffer);
+				const key = keyReader.isValueType ? keyReader.read(buffer, resolver) : resolver.read<K>(buffer);
+				const value = valueReader.isValueType ? valueReader.read(buffer, resolver) : resolver.read<V>(buffer);
 
-				dictionary[key as ReturnType<K['read']>] = value as ReturnType<
-					V['read']
-				>;
+				dictionary[key as K] = value as V;
 			}
 
 			return dictionary;
@@ -42,7 +31,7 @@ export function DictionaryReader<
 		write(buffer, content, resolver) {
 			resolver.writeReaderIndex(buffer, dictType);
 
-			const keys = Object.keys(content) as (ReturnType<K['read']>)[];
+			const keys = Object.keys(content) as K[];
 
 			buffer.writeUInt32(keys.length);
 
@@ -52,7 +41,7 @@ export function DictionaryReader<
 					resolver.writeReaderIndex(buffer, fullType);
 				}
 
-				(keyReader as ReaderDefinitionBase).write(buffer, key, resolver);
+				keyReader.write(buffer, key, resolver);
 
 				const value = content[key];
 				if (!valueReader.isValueType) {
@@ -68,7 +57,5 @@ export function DictionaryReader<
 			const valueList = valueReader.parseTypeList ? valueReader.parseTypeList() : [valueReader.type];
 			return [dictType, ...keyList, ...valueList];
 		},
-	} satisfies ReaderDefinitionBase<
-		Record<ReturnType<K['read']>, ReturnType<V['read']>>
-	>;
+	} satisfies ReaderDefinitionBase<Record<K, V>>;
 }

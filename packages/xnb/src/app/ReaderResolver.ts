@@ -70,8 +70,47 @@ export class ReaderResolver {
 		buffer.write7BitNumber(index + 1);
 	}
 
+	/**
+	 * Retrieves a registered non-generic reader by its name.
+	 *
+	 * @typeParam K - The name of a registered non-generic reader.
+	 * @param name - The registered reader name.
+	 * @returns The reader associated with the specified name.
+	 * @throws {XnbError} If the reader is not found in the registry.
+	 *
+	 * @example
+	 * ```ts
+	 * const int32Reader = resolver.getReader("Int32");
+	 * const stringReader = resolver.getReader("String");
+	 * ```
+	 */
 	getReader<K extends keyof RegisteredReaders>(name: K): RegisteredReaders[K];
 
+	/**
+	 * Retrieves a registered generic reader factory by its name.
+	 *
+	 * The returned factory must be called with the required reader definitions
+	 * to create a generic reader.
+	 *
+	 * @typeParam K - The name of a registered generic reader.
+	 * @param name - The registered generic reader name.
+	 * @returns The factory associated with the specified name.
+	 * @throws {XnbError} If the generic reader factory is not found in the registry.
+	 *
+	 * @example
+	 * Create an array reader containing Int32 values:
+	 * ```ts
+	 * const int32Reader = resolver.getReader("Int32");
+	 * const arrayInt32Reader = resolver.getReader("Array")(int32Reader);
+	 * ```
+	 *
+	 * @example
+	 * Create an array reader containing String values:
+	 * ```ts
+	 * const stringReader = resolver.getReader("String");
+	 * const arrayStringReader = resolver.getReader("Array")(stringReader);
+	 * ```
+	 */
 	getReader<K extends keyof RegisteredGenericReaders>(
 		name: K,
 	): RegisteredGenericReaders[K];

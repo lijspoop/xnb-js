@@ -14,7 +14,7 @@ type PngInfo = {
 	export: PngExport;
 };
 
-export const PngReader = {
+export const PngReader: ReaderDefinitionBase<PngInfo> = {
 	type: 'PngReader',
 	isValueType: false,
 	fullTypes: ['game.content.PngReader'],
@@ -23,11 +23,11 @@ export const PngReader = {
 		const int32Reader = resolver.getReader('Int32');
 		const stringReader = resolver.getReader('String');
 
-		const num = int32Reader.read(buffer);
-		const text = stringReader.read(buffer);
-		const width = int32Reader.read(buffer);
-		const height = int32Reader.read(buffer);
-		const count = int32Reader.read(buffer);
+		const num = int32Reader.read(buffer, resolver);
+		const text = stringReader.read(buffer, resolver);
+		const width = int32Reader.read(buffer, resolver);
+		const height = int32Reader.read(buffer, resolver);
+		const count = int32Reader.read(buffer, resolver);
 
 		const rawData = new Uint8Array(buffer.read(count));
 
@@ -77,13 +77,13 @@ export const PngReader = {
 			pixelData[i + 2] = Math.floor(pixelData[i + 2] * alpha);
 		}
 
-		int32Reader.write(buffer, num);
+		int32Reader.write(buffer, num, resolver);
 		stringReader.write(buffer, text, resolver);
-		int32Reader.write(buffer, width);
-		int32Reader.write(buffer, height);
-		int32Reader.write(buffer, pixelData.length);
+		int32Reader.write(buffer, width, resolver);
+		int32Reader.write(buffer, height, resolver);
+		int32Reader.write(buffer, pixelData.length, resolver);
 		buffer.concat(pixelData);
 
 		console.warn('PngReader.write has not been verified');
 	},
-} satisfies ReaderDefinitionBase<PngInfo>;
+};

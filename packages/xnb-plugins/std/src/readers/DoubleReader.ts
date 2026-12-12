@@ -1,6 +1,6 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
-export const DoubleReader = {
+export const DoubleReader: ReaderDefinitionBase<number> = {
 	type: 'Double',
 	isValueType: true,
 	fullTypes: [
@@ -17,4 +17,4 @@ export const DoubleReader = {
 		);
 		buffer.writeDouble(content);
 	},
-} satisfies ReaderDefinitionBase<number>;
+};

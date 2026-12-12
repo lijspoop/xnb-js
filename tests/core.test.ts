@@ -279,18 +279,18 @@ test('PluginRegistry: регистрирует enums и определяет и�
 
 test('PluginRegistry: разрешает стандартные generic-ридеры', () => {
 	const registry = new PluginRegistry();
-	assertEquals(registry.resolveType('Array<Int32>')?.type, 'Array<Int32>');
+	assertEquals(registry.resolveReader('Array<Int32>')?.type, 'Array<Int32>');
 	assertEquals(
-		registry.resolveType('Array<List<Int32>>')?.type,
+		registry.resolveReader('Array<List<Int32>>')?.type,
 		'Array<List<Int32>>',
 	);
-	assertEquals(registry.resolveType('List<String>')?.type, 'List<String>');
+	assertEquals(registry.resolveReader('List<String>')?.type, 'List<String>');
 	assertEquals(
-		registry.resolveType('Nullable<Int32>')?.type,
+		registry.resolveReader('Nullable<Int32>')?.type,
 		'Nullable<Int32>',
 	);
 	assertEquals(
-		registry.resolveType('Dictionary<Int32,String>')?.type,
+		registry.resolveReader('Dictionary<Int32,String>')?.type,
 		'Dictionary<Int32,String>',
 	);
 });

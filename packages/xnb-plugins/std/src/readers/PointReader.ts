@@ -1,6 +1,6 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
-export const PointReader = {
+export const PointReader: ReaderDefinitionBase<{ x: number; y: number }> = {
 	type: 'Point',
 	isValueType: false,
 	fullTypes: [
@@ -22,4 +22,4 @@ export const PointReader = {
 		buffer.writeInt32(content.x);
 		buffer.writeInt32(content.y);
 	},
-} satisfies ReaderDefinitionBase<{ x: number; y: number }>;
+};

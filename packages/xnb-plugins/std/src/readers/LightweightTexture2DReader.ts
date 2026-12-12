@@ -10,7 +10,7 @@ export interface LightweightTexture2DContent extends XnbContentObject {
 	};
 }
 
-export const LightweightTexture2DReader = {
+export const LightweightTexture2DReader: ReaderDefinitionBase<LightweightTexture2DContent> = {
 	type: 'Texture2D',
 	isValueType: false,
 	fullTypes: ['Microsoft.Xna.Framework.Content.Texture2DReader'],
@@ -95,4 +95,4 @@ export const LightweightTexture2DReader = {
 		buffer.writeUInt32(premulData.length);
 		buffer.concat(premulData);
 	},
-} satisfies ReaderDefinitionBase<LightweightTexture2DContent>;
+};

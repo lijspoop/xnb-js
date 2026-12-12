@@ -1,6 +1,6 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
-export const Vector2Reader = {
+export const Vector2Reader: ReaderDefinitionBase<{ x: number; y: number }> = {
 	type: 'Vector2',
 	isValueType: false,
 	fullTypes: [
@@ -22,4 +22,4 @@ export const Vector2Reader = {
 		buffer.writeSingle(content.x);
 		buffer.writeSingle(content.y);
 	},
-} satisfies ReaderDefinitionBase<{ x: number; y: number }>;
+};

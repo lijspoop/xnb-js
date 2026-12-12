@@ -1,6 +1,6 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
-export const SingleReader = {
+export const SingleReader: ReaderDefinitionBase<number> = {
 	type: 'Single',
 	isValueType: false,
 	fullTypes: [
@@ -19,4 +19,4 @@ export const SingleReader = {
 		);
 		buffer.writeSingle(content);
 	},
-} satisfies ReaderDefinitionBase<number>;
+};

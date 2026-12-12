@@ -1,6 +1,6 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
-export const BooleanReader = {
+export const BooleanReader: ReaderDefinitionBase<boolean> = {
 	type: 'Boolean',
 	isValueType: true,
 	fullTypes: [
@@ -17,6 +17,6 @@ export const BooleanReader = {
 		);
 		buffer.writeByte(content ? 1 : 0);
 	},
-} satisfies ReaderDefinitionBase<boolean>;
+};
 
 export default BooleanReader;

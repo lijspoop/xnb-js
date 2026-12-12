@@ -1,6 +1,11 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
-export const RectangleReader = {
+export const RectangleReader: ReaderDefinitionBase<{
+	x: number;
+	y: number;
+	width: number;
+	height: number;
+}> = {
 	type: 'Rectangle',
 	isValueType: false,
 	fullTypes: [
@@ -26,9 +31,4 @@ export const RectangleReader = {
 		buffer.writeInt32(content.width);
 		buffer.writeInt32(content.height);
 	},
-} satisfies ReaderDefinitionBase<{
-	x: number;
-	y: number;
-	width: number;
-	height: number;
-}>;
+};

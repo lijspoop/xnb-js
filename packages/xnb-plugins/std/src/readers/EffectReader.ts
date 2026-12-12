@@ -1,6 +1,6 @@
 import type { ReaderDefinitionBase, XnbContentObject } from '@lijspoop/xnb';
 
-export const EffectReader = {
+export const EffectReader: ReaderDefinitionBase<XnbContentObject<ArrayBuffer | Uint8Array>> = {
 	type: 'Effect',
 	isValueType: false,
 	fullTypes: [
@@ -11,7 +11,7 @@ export const EffectReader = {
 	read(buffer, resolver) {
 		const uint32Reader = resolver.getReader('UInt32');
 
-		const size = uint32Reader.read(buffer);
+		const size = uint32Reader.read(buffer, resolver);
 		const bytecode = buffer.read(size);
 
 		return { export: { type: this.type, data: bytecode } };
@@ -24,9 +24,8 @@ export const EffectReader = {
 		);
 
 		const data = content.export!.data;
-		const uint32Reader = resolver.getReader('UInt32');
 
-		uint32Reader.write(buffer, data.byteLength, undefined);
+		buffer.writeUInt32(data.byteLength);
 		buffer.concat(data);
 	},
-} satisfies ReaderDefinitionBase<XnbContentObject<ArrayBuffer | Uint8Array>>;
+};

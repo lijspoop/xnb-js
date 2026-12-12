@@ -10,41 +10,41 @@ export const BitmapFontContentReader: ReaderDefinitionBase = {
 		const int32Reader = resolver.getReader('Int32');
 		const booleanReader = resolver.getReader('Boolean');
 
-		const name = stringReader.read(buffer);
-		const filename = stringReader.read(buffer);
-		const baseVal = int32Reader.read(buffer);
-		const fixedWidth = int32Reader.read(buffer);
-		const lineHeight = int32Reader.read(buffer);
-		const uiHeight = int32Reader.read(buffer);
-		const wordBreak = booleanReader.read(buffer);
-		const hasFixedWidth = booleanReader.read(buffer);
+		const name = stringReader.read(buffer, resolver);
+		const filename = stringReader.read(buffer, resolver);
+		const baseVal = int32Reader.read(buffer, resolver);
+		const fixedWidth = int32Reader.read(buffer, resolver);
+		const lineHeight = int32Reader.read(buffer, resolver);
+		const uiHeight = int32Reader.read(buffer, resolver);
+		const wordBreak = booleanReader.read(buffer, resolver);
+		const hasFixedWidth = booleanReader.read(buffer, resolver);
 
-		const charCount = int32Reader.read(buffer);
+		const charCount = int32Reader.read(buffer, resolver);
 		const chardatas = [];
 		for (let i = 0; i < charCount; i++) {
 			chardatas.push({
-				base: int32Reader.read(buffer),
-				code: int32Reader.read(buffer),
-				halfwidth: booleanReader.read(buffer),
-				advanceX: int32Reader.read(buffer),
-				lineHeight: int32Reader.read(buffer),
-				offsetX: int32Reader.read(buffer),
-				offsetY: int32Reader.read(buffer),
-				x: int32Reader.read(buffer),
-				y: int32Reader.read(buffer),
-				width: int32Reader.read(buffer),
-				height: int32Reader.read(buffer),
-				u0: int32Reader.read(buffer),
-				v0: int32Reader.read(buffer),
-				u1: int32Reader.read(buffer),
-				v1: int32Reader.read(buffer),
+				base: int32Reader.read(buffer, resolver),
+				code: int32Reader.read(buffer, resolver),
+				halfwidth: booleanReader.read(buffer, resolver),
+				advanceX: int32Reader.read(buffer, resolver),
+				lineHeight: int32Reader.read(buffer, resolver),
+				offsetX: int32Reader.read(buffer, resolver),
+				offsetY: int32Reader.read(buffer, resolver),
+				x: int32Reader.read(buffer, resolver),
+				y: int32Reader.read(buffer, resolver),
+				width: int32Reader.read(buffer, resolver),
+				height: int32Reader.read(buffer, resolver),
+				u0: int32Reader.read(buffer, resolver),
+				v0: int32Reader.read(buffer, resolver),
+				u1: int32Reader.read(buffer, resolver),
+				v1: int32Reader.read(buffer, resolver),
 			});
 		}
 
-		const indexCount = int32Reader.read(buffer);
+		const indexCount = int32Reader.read(buffer, resolver);
 		const indices: number[] = [];
 		for (let i = 0; i < indexCount; i++) {
-			indices.push(int32Reader.read(buffer));
+			indices.push(int32Reader.read(buffer, resolver));
 		}
 
 		const fontData = {

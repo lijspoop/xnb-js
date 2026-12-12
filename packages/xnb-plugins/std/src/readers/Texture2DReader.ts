@@ -31,7 +31,7 @@ export interface Texture2DContent {
  * - bgra5551 (format 2)
  * - Stardew Valley 1.5 iOS (упакованные usedWidth/usedHeight)
  */
-export const Texture2DReader = {
+export const Texture2DReader: ReaderDefinitionBase<Texture2DContent> = {
 	type: 'Texture2D',
 	isValueType: false,
 	fullTypes: ['Microsoft.Xna.Framework.Content.Texture2DReader'],
@@ -170,4 +170,4 @@ export const Texture2DReader = {
 		buffer.writeUInt32(finalData.byteLength);
 		buffer.concat(finalData);
 	},
-} satisfies ReaderDefinitionBase<Texture2DContent>;
+};

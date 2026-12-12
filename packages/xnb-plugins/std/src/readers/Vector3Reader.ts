@@ -1,6 +1,10 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
-export const Vector3Reader = {
+export const Vector3Reader: ReaderDefinitionBase<{
+	x: number;
+	y: number;
+	z: number;
+}> = {
 	type: 'Vector3',
 	isValueType: false, // в оригинале вызывался writeIndex
 	fullTypes: [
@@ -24,8 +28,4 @@ export const Vector3Reader = {
 		buffer.writeSingle(content.y);
 		buffer.writeSingle(content.z);
 	},
-} satisfies ReaderDefinitionBase<{
-	x: number;
-	y: number;
-	z: number;
-}>;
+};

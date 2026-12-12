@@ -2,7 +2,7 @@ export * from './readers.ts';
 
 import { genericReaders, readers } from './readers.ts';
 
-export default { readers: readers, genericReaders: genericReaders };
+export default { readers, genericReaders };
 
 import type {
 	ArrayReader,
