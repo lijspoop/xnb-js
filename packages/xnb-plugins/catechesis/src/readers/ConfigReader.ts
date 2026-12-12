@@ -58,7 +58,7 @@ function nestObject(flat: Record<string, string>): NestObject {
 	return result;
 }
 
-export const ConfigReader = {
+export const ConfigReader: ReaderDefinitionBase<XnbContentObject<string>> = {
 	type: 'ConfigReader',
 	isValueType: false,
 	fullTypes: ['game.content.ConfigReader'],
@@ -67,12 +67,12 @@ export const ConfigReader = {
 		const int32Reader = resolver.getReader('Int32');
 		const stringReader = resolver.getReader('String');
 
-		const count = int32Reader.read(buffer);
+		const count = int32Reader.read(buffer, resolver);
 		const flatConfig: Record<string, string> = {};
 
 		for (let i = 0; i < count; i++) {
-			const key = stringReader.read(buffer);
-			const value = stringReader.read(buffer);
+			const key = stringReader.read(buffer, resolver);
+			const value = stringReader.read(buffer, resolver);
 			flatConfig[key] = value;
 		}
 
@@ -91,4 +91,4 @@ export const ConfigReader = {
 	write() {
 		throw new Error('ConfigReader.write not implemented');
 	},
-} satisfies ReaderDefinitionBase<XnbContentObject<string>>;
+};

@@ -1,6 +1,6 @@
 import type { ReaderDefinitionBase, XnbContentObject } from '@lijspoop/xnb';
 
-export const FntContentReader = {
+export const FntContentReader: ReaderDefinitionBase<XnbContentObject<string>> = {
 	type: 'FntContentReader',
 	isValueType: false,
 	fullTypes: ['game.fnt.FntContentReader'],
@@ -9,8 +9,8 @@ export const FntContentReader = {
 		const int32Reader = resolver.getReader('Int32');
 		const stringReader = resolver.getReader('String');
 
-		const fontName = stringReader.read(buffer);
-		const pageCount = int32Reader.read(buffer);
+		const fontName = stringReader.read(buffer, resolver);
+		const pageCount = int32Reader.read(buffer, resolver);
 
 		const data: {
 			name: string;
@@ -21,13 +21,13 @@ export const FntContentReader = {
 		};
 
 		for (let i = 0; i < pageCount; i++) {
-			const pageName = stringReader.read(buffer);
-			const attrCount = int32Reader.read(buffer);
+			const pageName = stringReader.read(buffer, resolver);
+			const attrCount = int32Reader.read(buffer, resolver);
 
 			const attributes: Record<string, string> = {};
 			for (let j = 0; j < attrCount; j++) {
-				const key = stringReader.read(buffer);
-				const value = stringReader.read(buffer);
+				const key = stringReader.read(buffer, resolver);
+				const value = stringReader.read(buffer, resolver);
 				attributes[key] = value;
 			}
 
@@ -47,4 +47,4 @@ export const FntContentReader = {
 	write() {
 		throw new Error('FntContentReader.write not implemented');
 	},
-} satisfies ReaderDefinitionBase<XnbContentObject<string>>;
+};

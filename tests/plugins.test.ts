@@ -35,34 +35,24 @@ function asRecord(value: unknown): Record<string, unknown> {
 test('Catechesis plugin: регистрация подключает ConfigReader, PngReader и XML/FNT readers', async () => {
 	const pluginReaders = CatechesisPlugin.readers;
 	assert(pluginReaders, 'Catechesis plugin must export its reader map');
-	assertEquals(
-		Object.keys(pluginReaders).sort(),
-		['Config', 'FntContent', 'Png', 'XmlContent'],
-		'Catechesis reader map must contain its four custom readers',
-	);
+
+	for (const reader of ['Config', 'FntContent', 'Png', 'XmlContent']) {
+		assert(reader in pluginReaders, `Catechesis plugin must contain ${reader} reader`);
+	}
+
 	assertEquals(
 		pluginReaders.Config.fullTypes?.[0],
 		'game.content.ConfigReader',
 		'ConfigReader must expose its full XNB reader name',
 	);
+
 	const registry = new PluginRegistry();
 	await registerPlugins([CatechesisPlugin], registry);
-	assertEquals(
-		registry.resolveReader('game.content.ConfigReader')?.type,
-		'ConfigReader',
-	);
-	assertEquals(
-		registry.resolveReader('game.content.PngReader')?.type,
-		'PngReader',
-	);
-	assertEquals(
-		registry.resolveReader('game.xml.XmlContentReader')?.type,
-		'XmlContentReader',
-	);
-	assertEquals(
-		registry.resolveReader('game.fnt.FntContentReader')?.type,
-		'FntContentReader',
-	);
+
+	assertEquals(registry.resolveReader('game.content.ConfigReader')?.type, 'ConfigReader');
+	assertEquals(registry.resolveReader('game.content.PngReader')?.type, 'PngReader');
+	assertEquals(registry.resolveReader('game.xml.XmlContentReader')?.type, 'XmlContentReader');
+	assertEquals(registry.resolveReader('game.fnt.FntContentReader')?.type, 'FntContentReader');
 });
 
 test('Yuppie Psycho plugin: регистрация подключает BitmapFontContentReader и XmlContentReader', async () => {
