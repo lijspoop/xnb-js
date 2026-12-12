@@ -216,36 +216,66 @@ export class PluginRegistry {
 	 * Разрешает тип (простой или generic) по полному имени.
 	 * Используется везде, где нужно получить ReaderDefinitionBase.
 	 */
-	resolveType(fullType: string): ReaderDefinitionBase | undefined {
-		// Сначала ищем как обычный ридер (прямое совпадение)
-		const simple = this.resolveReader(fullType);
-		if (simple) return simple;
-		// Затем пробуем как generic-тип
-		return this.resolveGenericReader(fullType);
+	resolveReader(fullName: string): ReaderDefinitionBase | undefined {
+		if (this.readers.has(fullName)) return this.readers.get(fullName);
+
+		const shortName = fullName.split(',')[0].trim();
+		if (this.readers.has(shortName)) return this.readers.get(shortName);
+
+		// Если ни один простой ридер не найден, пробуем найти generic
+		return this.resolveGenericType(fullName);
 	}
 
 	/**
-	 * Разрешает generic-ридер, принимая строку в одном из двух форматов:
-	 * - упрощённый: Array<Int32>
-	 * - полный CLR:  Microsoft.Xna.Framework.Content.ArrayReader[[System.String]]
+	 * Получает фабрику generic-ридера по выражению типа.
+	 *
+	 * Поддерживает два формата:
+	 * - Упрощённый: Array<Int32>
+	 * - CLR: Microsoft.Xna.Framework.Content.ArrayReader[[System.String]]
+	 *
+	 * @param typeString Строка с выражением generic-типа.
+	 * @returns Фабрика generic-ридера или undefined, если тип не является generic
+	 *          либо соответствующая фабрика не зарегистрирована.
 	 */
-	resolveGenericReader(typeString: string): ReaderDefinitionBase | undefined {
-		// 1. Пробуем упрощённый формат (Name<...>)
+	resolveGenericReader(typeString: string): GenericReaderFactory | undefined {
 		let parsed = parseGenericTypeString(typeString);
-		// 2. Если не получилось, пробуем CLR-формат (Name[[...]])
+
 		if (!parsed) {
 			parsed = parseClrGenericType(typeString);
 		}
+
 		if (!parsed) return undefined;
 
-		// Ищем фабрику по имени generic-ридера
-		const factory = this.getGenericFactory(parsed.name);
+		return this.getGenericFactory(parsed.name);
+	}
+
+	/**
+	 * Создаёт generic-ридер по полному выражению типа.
+	 *
+	 * Разбирает выражение типа, разрешает все аргументы через реестр
+	 * и передаёт полученные определения в generic-фабрику.
+	 *
+	 * @param typeString Строка с выражением generic-типа.
+	 * @returns Созданное определение ридера или undefined, если тип
+	 *          не является generic либо фабрика не зарегистрирована.
+	 * @throws {XnbError} Если не удалось разрешить аргументы типа
+	 *                    или фабрика вернула некорректное определение.
+	 */
+	resolveGenericType(typeString: string): ReaderDefinitionBase | undefined {
+		let parsed = parseGenericTypeString(typeString);
+
+		if (!parsed) {
+			parsed = parseClrGenericType(typeString);
+		}
+
+		if (!parsed) return undefined;
+
+		const factory = this.resolveGenericReader(typeString);
 		if (!factory) return undefined;
 
-		// Разрешаем аргументы (они сами могут быть generic или простыми)
-		const argReaders = parsed.args.map((arg) => this.resolveType(arg));
+		const argReaders = parsed.args.map((arg) => this.resolveReader(arg));
 
-		if (argReaders.some((r) => !r)) {
+		if (argReaders.some((reader) => !reader)) {
 			throw new XnbError(
 				`Cannot resolve all arguments of generic type "${typeString}"`,
 			);
@@ -254,31 +284,25 @@ export class PluginRegistry {
 		const invoke = factory as unknown as (
 			...readers: ReaderDefinitionBase[]
 		) => unknown;
+
 		const result = invoke(...(argReaders as ReaderDefinitionBase[]));
+
 		if (!isReaderDefinitionBase(result)) {
 			throw new XnbError(
 				`Generic reader factory "${parsed.name}" returned an invalid reader definition`,
 			);
 		}
+
 		return result;
+	}
+
+	resolveSimple(simpleType: string): ReaderDefinitionBase | undefined {
+		return this.simpleIndex.get(simpleType);
 	}
 
 	/** Получить generic-фабрику */
 	getGenericFactory(name: string): GenericReaderFactory | undefined {
 		return this.genericReaders.get(name);
-	}
-
-	resolveReader(fullName: string): ReaderDefinitionBase | undefined {
-		if (this.readers.has(fullName)) return this.readers.get(fullName);
-		const shortName = fullName.split(',')[0].trim();
-		if (this.readers.has(shortName)) return this.readers.get(shortName);
-
-		// Если ни один простой ридер не найден, пробуем найти generic
-		return this.resolveGenericReader(fullName);
-	}
-
-	resolveSimple(simpleType: string): ReaderDefinitionBase | undefined {
-		return this.simpleIndex.get(simpleType);
 	}
 
 	getScheme(fullName: string): Map<string, ReaderDefinitionBase> | undefined {

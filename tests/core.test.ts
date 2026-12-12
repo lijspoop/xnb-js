@@ -295,10 +295,27 @@ test('PluginRegistry: разрешает стандартные generic-риде
 	);
 });
 
+test('PluginRegistry: resolveGenericReader возвращает фабрику', () => {
+	const registry = new PluginRegistry();
+
+	const factory = registry.resolveGenericReader('Nullable<Char>');
+
+	assertEquals(factory, registry.getGenericFactory('Nullable'));
+});
+
+test('PluginRegistry: resolveGenericType создаёт generic reader', () => {
+	const registry = new PluginRegistry();
+
+	const definition = registry.resolveGenericType('Nullable<Char>');
+
+	assertEquals(definition?.type, 'Nullable<Char>');
+});
+
 test('PluginRegistry: сообщает об отсутствующем аргументе generic-типа', async () => {
 	const registry = new PluginRegistry();
+
 	await assertThrows(
-		() => registry.resolveGenericReader('Array<MissingReader>'),
+		() => registry.resolveGenericType('Array<MissingReader>'),
 		'Cannot resolve all arguments',
 	);
 });
@@ -482,4 +499,15 @@ test('ReaderResolver: выбрасывает ошибку при записи н
 		() => resolver.writeReaderIndex(new BufferWriter(), 'Missing'),
 		'Reader index not found',
 	);
+});
+
+test('ReaderResolver: получает generic factory по имени', () => {
+	const resolver = new ReaderResolver([], new PluginRegistry());
+
+	const nullableReader = resolver.getReader('Nullable');
+	const charReader = resolver.getReader('Char');
+
+	const definition = nullableReader(charReader);
+
+	assertEquals(definition.type, 'Nullable<Char>');
 });

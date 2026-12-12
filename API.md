@@ -550,9 +550,9 @@ class PluginRegistry {
 
 ```ts
 class PluginRegistry {
-	resolveType(fullType: string): ReaderDefinitionBase | undefined;
 	resolveReader(fullName: string): ReaderDefinitionBase | undefined;
-	resolveGenericReader(typeString: string): ReaderDefinitionBase | undefined;
+	resolveGenericReader(typeString: string): GenericReaderFactory | undefined;
+	resolveGenericType(typeString: string): ReaderDefinitionBase | undefined;
 	resolveSimple(simpleType: string): ReaderDefinitionBase | undefined;
 	simplifyType(fullType: string): string;
 	getScheme(fullName: string): Map<string, ReaderDefinitionBase> | undefined;
