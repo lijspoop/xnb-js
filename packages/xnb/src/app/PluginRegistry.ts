@@ -181,8 +181,8 @@ export class PluginRegistry {
 
 	/** Зарегистрировать generic-фабрику по упрощённому имени */
 	registerGenericReaders(generics: Record<string, GenericReaderFactory>): void {
-		for (const [name, factory] of Object.entries(generics)) {
-			this.genericReaders.set(name, factory);
+		for (const [key, factory] of Object.entries(generics)) {
+			this.genericReaders.set(key, factory);
 		}
 	}
 
@@ -392,6 +392,13 @@ export function addReaders(
 	registry: PluginRegistry = getGlobalRegistry(),
 ): void {
 	registry.registerReaders(readers);
+}
+
+export function addGenericReaders(
+	genericReaders: Record<string, GenericReaderFactory>,
+	registry: PluginRegistry = getGlobalRegistry(),
+): void {
+	registry.registerGenericReaders(genericReaders);
 }
 
 export function addSchemes(
