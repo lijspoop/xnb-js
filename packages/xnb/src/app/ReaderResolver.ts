@@ -71,12 +71,12 @@ export class ReaderResolver {
 	}
 
 	/**
-	 * Retrieves a registered non-generic reader by its name.
+	 * Получает зарегистрированный обычный ридер по его имени.
 	 *
-	 * @typeParam K - The name of a registered non-generic reader.
-	 * @param name - The registered reader name.
-	 * @returns The reader associated with the specified name.
-	 * @throws {XnbError} If the reader is not found in the registry.
+	 * @typeParam K Имя зарегистрированного обычного ридера.
+	 * @param name Имя ридера.
+	 * @returns Определение соответствующего ридера.
+	 * @throws {XnbError} Если ридер не найден в реестре.
 	 *
 	 * @example
 	 * ```ts
@@ -87,25 +87,25 @@ export class ReaderResolver {
 	getReader<K extends keyof RegisteredReaders>(name: K): RegisteredReaders[K];
 
 	/**
-	 * Retrieves a registered generic reader factory by its name.
+	 * Получает фабрику зарегистрированного generic-ридера по её имени.
 	 *
-	 * The returned factory must be called with the required reader definitions
-	 * to create a generic reader.
+	 * Полученную фабрику необходимо вызвать с определениями ридеров,
+	 * которые требуются для создания generic-ридера.
 	 *
-	 * @typeParam K - The name of a registered generic reader.
-	 * @param name - The registered generic reader name.
-	 * @returns The factory associated with the specified name.
-	 * @throws {XnbError} If the generic reader factory is not found in the registry.
+	 * @typeParam K Имя зарегистрированного generic-ридера.
+	 * @param name Имя generic-ридера.
+	 * @returns Фабрика соответствующего generic-ридера.
+	 * @throws {XnbError} Если фабрика не найдена в реестре.
 	 *
 	 * @example
-	 * Create an array reader containing Int32 values:
+	 * Создание ридера массива значений Int32:
 	 * ```ts
 	 * const int32Reader = resolver.getReader("Int32");
 	 * const arrayInt32Reader = resolver.getReader("Array")(int32Reader);
 	 * ```
 	 *
 	 * @example
-	 * Create an array reader containing String values:
+	 * Создание ридера массива значений String:
 	 * ```ts
 	 * const stringReader = resolver.getReader("String");
 	 * const arrayStringReader = resolver.getReader("Array")(stringReader);
@@ -115,8 +115,19 @@ export class ReaderResolver {
 		name: K,
 	): RegisteredGenericReaders[K];
 
+	/**
+	 * Получает ридер или фабрику по полному либо упрощённому имени типа.
+	 *
+	 * Поддерживает выражения generic-типов, например Nullable<Char>.
+	 *
+	 * @param name Полное или упрощённое имя типа.
+	 * @returns Определение ридера или фабрика generic-ридера.
+	 * @throws {XnbError} Если ридер или фабрика не найдены в реестре.
+	 */
+	getReader(name: string): ReaderDefinitionBase | GenericReaderFactory;
+
 	getReader(name: string): ReaderDefinitionBase | GenericReaderFactory {
-		const def = this.registry.resolveSimple(name);
+		const def = this.registry.resolveReader(name);
 		if (def) return def;
 
 		const genericFactory = this.registry.getGenericFactory(name);

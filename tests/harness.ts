@@ -134,7 +134,6 @@ export async function runTests(): Promise<void> {
 		try {
 			await fn();
 			passed++;
-			console.log(`  ok    ${name}`);
 		} catch (error) {
 			failed++;
 			console.error(
