@@ -1,6 +1,6 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
-export const EnumReader = {
+export const EnumReader: ReaderDefinitionBase<number> = {
 	type: 'Enum',
 	isValueType: true,
 	fullTypes: [
@@ -12,6 +12,6 @@ export const EnumReader = {
 	write(buffer, content) {
 		buffer.writeInt32(content);
 	},
-} satisfies ReaderDefinitionBase<number>;
+};
 
 export default EnumReader;

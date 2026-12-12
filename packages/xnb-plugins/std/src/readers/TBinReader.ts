@@ -1,6 +1,6 @@
 import type { ReaderDefinitionBase, XnbContentObject } from '@lijspoop/xnb';
 
-export const TBinReader = {
+export const TBinReader: ReaderDefinitionBase<XnbContentObject<Uint8Array>> = {
 	type: 'TBin',
 	isValueType: false,
 	fullTypes: ['xTile.Pipeline.TideReader'],
@@ -18,4 +18,4 @@ export const TBinReader = {
 		buffer.writeInt32(bytes.byteLength);
 		buffer.concat(bytes);
 	},
-} satisfies ReaderDefinitionBase<XnbContentObject<Uint8Array>>;
+};

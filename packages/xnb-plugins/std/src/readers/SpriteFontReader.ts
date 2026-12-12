@@ -1,7 +1,30 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 import type { Texture2DContent } from './Texture2DReader.ts';
 
-export const SpriteFontReader = {
+export const SpriteFontReader: ReaderDefinitionBase<{
+	texture: Texture2DContent;
+	glyphBounds: {
+		x: number;
+		y: number;
+		width: number;
+		height: number;
+	}[];
+	cropping: {
+		x: number;
+		y: number;
+		width: number;
+		height: number;
+	}[];
+	characterMap: string[];
+	verticalLineSpacing: number;
+	horizontalSpacing: number;
+	kerning: {
+		x: number;
+		y: number;
+		z: number;
+	}[];
+	defaultCharacter: string | null;
+}> = {
 	type: 'SpriteFont',
 	isValueType: false,
 	fullTypes: ['Microsoft.Xna.Framework.Content.SpriteFontReader'],
@@ -26,12 +49,12 @@ export const SpriteFontReader = {
 
 		// чтение
 
-		const texture = texture2DReader.read(buffer);
+		const texture = texture2DReader.read(buffer, resolver);
 		const glyphBounds = rectangleListReader.read(buffer, resolver);
 		const cropping = rectangleListReader.read(buffer, resolver);
 		const characterMap = charListReader.read(buffer, resolver);
-		const verticalLineSpacing = int32Reader.read(buffer);
-		const horizontalSpacing = singleReader.read(buffer);
+		const verticalLineSpacing = int32Reader.read(buffer, resolver);
+		const horizontalSpacing = singleReader.read(buffer, resolver);
 		const kerning = vector3ListReader.read(buffer, resolver);
 		const defaultCharacter = nullableCharReader.read(buffer, resolver);
 
@@ -79,7 +102,7 @@ export const SpriteFontReader = {
 			rectangleListReader.write(buffer, content.glyphBounds, resolver);
 			rectangleListReader.write(buffer, content.cropping, resolver);
 			charListReader.write(buffer, content.characterMap, resolver);
-			int32Reader.write(buffer, content.verticalLineSpacing);
+			int32Reader.write(buffer, content.verticalLineSpacing, resolver);
 			singleReader.write(buffer, content.horizontalSpacing, resolver);
 			vector3ListReader.write(buffer, content.kerning, resolver);
 			nullableCharReader.write(buffer, content.defaultCharacter, resolver);
@@ -106,27 +129,4 @@ export const SpriteFontReader = {
 			'Char',
 		];
 	},
-} satisfies ReaderDefinitionBase<{
-	texture: Texture2DContent;
-	glyphBounds: {
-		x: number;
-		y: number;
-		width: number;
-		height: number;
-	}[];
-	cropping: {
-		x: number;
-		y: number;
-		width: number;
-		height: number;
-	}[];
-	characterMap: string[];
-	verticalLineSpacing: number;
-	horizontalSpacing: number;
-	kerning: {
-		x: number;
-		y: number;
-		z: number;
-	}[];
-	defaultCharacter: string | null;
-}>;
+};

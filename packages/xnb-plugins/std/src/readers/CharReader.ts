@@ -7,7 +7,7 @@ function getCharSize(byte: number): number {
 	return ((0xe5000000 >> ((byte >> 3) & 0x1e)) & 3) + 1;
 }
 
-export const CharReader = {
+export const CharReader: ReaderDefinitionBase<string> = {
 	type: 'Char',
 	isValueType: true,
 	fullTypes: [
@@ -25,6 +25,6 @@ export const CharReader = {
 		);
 		buffer.writeString(content);
 	},
-} satisfies ReaderDefinitionBase<string>;
+};
 
 export default CharReader;

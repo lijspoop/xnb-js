@@ -2,7 +2,7 @@ import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 
 export function ReflectiveReader<T>(
 	inner: ReaderDefinitionBase<T>,
-) {
+): ReaderDefinitionBase<T> {
 	return {
 		type: inner.type,
 		isValueType: false,

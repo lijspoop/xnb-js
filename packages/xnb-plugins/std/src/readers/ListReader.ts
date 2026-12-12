@@ -3,7 +3,7 @@ import { XnbError } from '@lijspoop/xnb-utils';
 
 export function ListReader<T>(
 	elementReader: ReaderDefinitionBase<T>,
-) {
+): ReaderDefinitionBase<T[]> {
 	if (!elementReader) {
 		throw new XnbError('ListReader expects exactly one type argument');
 	}

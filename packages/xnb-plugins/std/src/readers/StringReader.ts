@@ -1,7 +1,7 @@
 import type { ReaderDefinitionBase } from '@lijspoop/xnb';
 import { UTF8Length } from '@lijspoop/xnb-utils';
 
-export const StringReader = {
+export const StringReader: ReaderDefinitionBase<string> = {
 	type: 'String',
 	isValueType: false,
 	fullTypes: [
@@ -21,4 +21,4 @@ export const StringReader = {
 		buffer.write7BitNumber(size);
 		buffer.writeString(content);
 	},
-} satisfies ReaderDefinitionBase<string>;
+};

@@ -1,6 +1,6 @@
 import type { ReaderDefinitionBase, ReaderResolver } from '@lijspoop/xnb';
 
-export const UInt32Reader = {
+export const UInt32Reader: ReaderDefinitionBase<number> = {
 	type: 'UInt32',
 	isValueType: false, // в оригинале вызывался writeIndex
 	fullTypes: [
@@ -19,4 +19,4 @@ export const UInt32Reader = {
 		);
 		buffer.writeUInt32(content);
 	},
-} satisfies ReaderDefinitionBase<number>;
+};

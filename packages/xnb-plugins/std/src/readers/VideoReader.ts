@@ -7,7 +7,7 @@ export interface VideoContent {
 	};
 }
 
-export const VideoReader = {
+export const VideoReader: ReaderDefinitionBase<VideoContent> = {
 	type: 'Video',
 	isValueType: false,
 	fullTypes: ['Microsoft.Xna.Framework.Content.VideoReader'],
@@ -51,6 +51,6 @@ export const VideoReader = {
 	write() {
 		throw new Error('VideoReader.write not implemented');
 	},
-} satisfies ReaderDefinitionBase<VideoContent>;
+};
 
 export default VideoReader;
